@@ -1,34 +1,34 @@
-# Striver’s A2Z DSA · C++17
+# Data Structures & Algorithms
 
-December 2026 revision · **9 locally tested questions** · [Revision list](REVISION.md)
+**Author:** Krrish Alagh
 
-Counts reflect local checks. Online judge results are unverified.
+My C++ DSA revision journey following Striver’s A2Z DSA Sheet. This repository contains my independently written solutions, organized by topic.
 
-## Arrays · 6
+**Programming language:** C++
 
-| Problem | Platform | Source |
-| --- | --- | --- |
-| [Intersection of Two Sorted Arrays](https://www.geeksforgeeks.org/problems/intersection-of-two-sorted-array-1587115620/1) | GFG | [intersection.cpp](arrays/intersection.cpp) |
-| [Two Sum](https://leetcode.com/problems/two-sum/) | LeetCode 1 | [twoSum.cpp](arrays/twoSum.cpp) |
-| [4Sum](https://leetcode.com/problems/4sum/) | LeetCode 18 | [4sum.cpp](arrays/4sum.cpp) |
-| [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) | LeetCode 128 | [longestConsecutive.cpp](arrays/longestConsecutive.cpp) |
-| [Longest Subarray with Sum K](https://www.naukri.com/code360/problems/longest-subarray-with-sum-k_6682399) | Code360 · positive only | [subarrwithsumk.cpp](arrays/subarrwithsumk.cpp) |
-| [Count Subarrays with Given XOR K](https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1) | GFG | [subarrayXor.cpp](arrays/subarrayXor.cpp) |
+## Topics
 
-## Binary search · 3
+1. [Basics](01-Basics/)
+2. [Sorting](02-Sorting/)
+3. [Arrays](03-Arrays/)
+4. [Binary Search](04-Binary-Search/)
+5. [Strings](05-Strings/)
+6. [Linked Lists](06-Linked-Lists/)
+7. [Recursion and Backtracking](07-Recursion-and-Backtracking/)
+8. [Bit Manipulation](08-Bit-Manipulation/)
+9. [Stacks and Queues](09-Stacks-and-Queues/)
+10. [Sliding Window and Two Pointers](10-Sliding-Window-and-Two-Pointers/)
+11. [Heaps](11-Heaps/)
+12. [Greedy Algorithms](12-Greedy-Algorithms/)
+13. [Binary Trees](13-Binary-Trees/)
+14. [Binary Search Trees](14-Binary-Search-Trees/)
+15. [Graphs](15-Graphs/)
+16. [Dynamic Programming](16-Dynamic-Programming/)
+17. [Tries](17-Tries/)
+18. [Advanced Strings](18-Advanced-Strings/)
 
-| Problem | Platform | Source |
-| --- | --- | --- |
-| [Binary Search](https://leetcode.com/problems/binary-search/) | LeetCode 704 | [binarySearch.cpp](binary-search/binarySearch.cpp) |
-| [Lower Bound](https://www.geeksforgeeks.org/problems/implement-lower-bound/1) | GFG | [lowerBound.cpp](binary-search/lowerBound.cpp) |
-| [Upper Bound](https://www.geeksforgeeks.org/problems/implement-upper-bound/1) | GFG | [upperBound.cpp](binary-search/upperBound.cpp) |
+## Resources
 
-## Check locally
-
-Use Apple Clang with C++17. Judge snippets expose a Solution class. The positive-sum program includes nine runnable examples.
-
-```sh
-mkdir -p build
-for f in arrays/*.cpp binary-search/*.cpp; do clang++ -std=c++17 -fsyntax-only "$f" || exit 1; done
-clang++ -std=c++17 arrays/subarrwithsumk.cpp -o build/window && build/window
-```
+- [Striver’s A2Z DSA Sheet](https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/)
+- [LeetCode](https://leetcode.com/)
+- [GeeksforGeeks](https://www.geeksforgeeks.org/)

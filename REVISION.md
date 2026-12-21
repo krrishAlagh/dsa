@@ -14,11 +14,11 @@ These five attempts are excluded from the solved count.
 
 ## Checks for tracked solutions
 
-- [Longest consecutive sequence](arrays/longestConsecutive.cpp) — Scan unique starts so repeated starts do not trigger repeated runs.
-- [4Sum](arrays/4sum.cpp) — Promote before adding. Skip duplicates at each pointer.
-- [Prefix XOR](arrays/subarrayXor.cpp) — Query before inserting. The judge guarantees a 32-bit count. Recheck the accumulator for unrestricted inputs.
-- [Positive window](arrays/subarrwithsumk.cpp) — The running sum must fit in an int. Test a single element above the target.
-- [Lower bound](binary-search/lowerBound.cpp) and [upper bound](binary-search/upperBound.cpp) — Trace equality on [2, 2, 2] with target 2. Expect 0 and 3.
+- [Longest consecutive sequence](03-Arrays/longestConsecutive.cpp) — Scan unique starts so repeated starts do not trigger repeated runs.
+- [4Sum](03-Arrays/4sum.cpp) — Promote before adding. Skip duplicates at each pointer.
+- [Prefix XOR](03-Arrays/subarrayXor.cpp) — Query before inserting. The judge guarantees a 32-bit count. Recheck the accumulator for unrestricted inputs.
+- [Positive window](03-Arrays/subarrwithsumk.cpp) — The running sum must fit in an int. Test a single element above the target.
+- [Lower bound](04-Binary-Search/lowerBound.cpp) and [upper bound](04-Binary-Search/upperBound.cpp) — Trace equality on [2, 2, 2] with target 2. Expect 0 and 3.
 
 ## Outside this import
 

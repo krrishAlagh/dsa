@@ -1,20 +1,26 @@
-# Ignore extensionless executables in solution folders
-arrays/*
-binary-search/*
-!arrays/*.*
-!binary-search/*.*
-!arrays/*/
-!binary-search/*/
+# Extensionless executables in topic folders
+[0-9][0-9]-*/*
+![0-9][0-9]-*/*.*
+![0-9][0-9]-*/*/
 
-.DS_Store
-.vscode/
-.idea/
+# Build output
 build/
-*.dSYM/
 *.o
+*.obj
 *.out
 *.exe
+*.a
+*.so
+*.dylib
+*.dSYM/
+
+# Temporary and editor files
 *.tmp
 *.swp
 *~
 tempCodeRunnerFile.cpp
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
