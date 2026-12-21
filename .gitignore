@@ -1,0 +1,20 @@
+# Ignore extensionless executables in solution folders
+arrays/*
+binary-search/*
+!arrays/*.*
+!binary-search/*.*
+!arrays/*/
+!binary-search/*/
+
+.DS_Store
+.vscode/
+.idea/
+build/
+*.dSYM/
+*.o
+*.out
+*.exe
+*.tmp
+*.swp
+*~
+tempCodeRunnerFile.cpp
