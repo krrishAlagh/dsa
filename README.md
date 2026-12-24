@@ -2,9 +2,9 @@
 
 **Author:** Krrish Alagh
 
-My C++ DSA revision journey following Striver’s A2Z DSA Sheet. This repository contains my independently written solutions, organized by topic.
+C++ solutions to algorithm and data structure problems from Striver’s A2Z DSA Sheet.
 
-**Programming language:** C++
+**19 problems solved** · [7 in Arrays](03-Arrays/) · [12 in Binary Search](04-Binary-Search/)
 
 ## Topics
 
