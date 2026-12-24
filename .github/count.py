@@ -24,16 +24,17 @@ def fingerprint(source):
 def count(root):
     verified = json.loads((root / ".github/verified.json").read_text())
     seen = set()
+    accepted = set()
     totals = Counter()
     for path in sorted(root.glob("[0-9][0-9]-*/**/*.cpp")):
         source = path.read_text()
         digest = fingerprint(source)
         marker = MARKER.search(source)
-        key = marker[1].lower() if marker else verified.get(digest)
+        key = verified.get(digest) or (marker[1].lower() if marker else None)
         if not key or DRAFT.search(source):
             print(f"Skipped {path.name}: missing confirmation or marked draft")
             continue
-        if key in seen or digest in seen:
+        if key in seen or digest in accepted:
             continue
         code = re.sub(r"\s+", "", code_only(source))
         if not re.search(r"\)[{](?![}]|return(?:-?\d+|true|false|nullptr|[{][}])?;[}])", code):
@@ -44,23 +45,42 @@ def count(root):
         if result.returncode:
             print(f"Skipped {path.name}: compilation failed")
             continue
-        seen.update((key, digest))
+        seen.add(key)
+        accepted.add(digest)
         totals[path.relative_to(root).parts[0]] += 1
     return totals
 
 
 def update(root):
     totals = count(root)
-    parts = [f"**{sum(totals.values())} problems solved**"]
-    for folder, n in sorted(totals.items()):
-        topic = folder[3:].replace("-", " ")
-        parts.append(f"[{n} in {topic}]({folder}/)")
+    folders = sorted(p.name for p in root.glob("[0-9][0-9]-*") if p.is_dir())
+    if not folders:
+        raise ValueError("No topic folders found")
+
+    covered = len(totals)
+    total = len(folders)
+    bar = "█" * covered + "░" * (total - covered)
+    rows = [
+        f"**{sum(totals.values())} unique problems solved** · **{covered} of {total} topics covered**",
+        "",
+        f"`{bar}` {covered / total:.1%} topic coverage",
+        "",
+        "| No. | Topic | Problems solved |",
+        "| ---: | :--- | ---: |",
+    ]
+    for folder in folders:
+        number, name = folder.split("-", 1)
+        topic = name.replace("-", " ").replace(" And ", " and ")
+        rows.append(f"| {number} | [{topic}]({folder}/) | {totals[folder]} |")
+
     readme = root / "README.md"
-    content, matches = re.subn(r"^\*\*\d+ problems solved\*\*.*$",
-                               " · ".join(parts), readme.read_text(), flags=re.M)
-    if matches != 1:
-        raise ValueError("Expected one solved count in README.md")
-    readme.write_text(content)
+    source = readme.read_text()
+    start, end = "<!-- progress:start -->", "<!-- progress:end -->"
+    if source.count(start) != 1 or source.count(end) != 1 or source.index(start) >= source.index(end):
+        raise ValueError("Expected one progress section in README.md")
+    content = source.split(start)[0] + "\n".join([start, *rows, end]) + source.split(end)[1]
+    if content != source:
+        readme.write_text(content)
 
 
 if __name__ == "__main__":
