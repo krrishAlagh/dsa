@@ -6,6 +6,8 @@ C++ solutions to algorithm and data structure problems from Striver’s A2Z DSA 
 
 **19 problems solved** · [7 in Arrays](03-Arrays/) · [12 in Binary Search](04-Binary-Search/)
 
+<!-- Add // Solved: lc-15 to a tested solution. Reuse the same ID for alternate approaches. -->
+
 ## Topics
 
 1. [Basics](01-Basics/)
