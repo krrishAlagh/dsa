@@ -33,7 +33,7 @@ This collection follows [Striver’s A2Z DSA Sheet](https://takeuforward.org/str
 | 18 | [Advanced Strings](18-Advanced-Strings/) | 0 |
 <!-- progress:end -->
 
-<!-- For a tested .cpp file, add // Solved: lc-15 with the appropriate stable problem ID. Reuse the ID across approaches. -->
+<!-- Use one question name per .cpp file. For alternate filenames, use the same // Solved: ID across approaches. Mark unfinished files with // WIP. -->
 
 ## Solution Structure
 
