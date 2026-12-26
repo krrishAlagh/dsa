@@ -9,7 +9,7 @@ The repository contains solutions to problems from LeetCode and GeeksforGeeks, c
 | Foundations   | Data Structures & Techniques    | Advanced Topics     |
 | ------------- | ------------------------------- | ------------------- |
 | [Basics](01-Basics/)        | [Recursion and Backtracking](07-Recursion-and-Backtracking/)      | [Binary Trees](13-Binary-Trees/)        |
-| [Sorting](02-Sorting/)       | [Bit Manipulation](08-Bit-Manipulation/)                | [Binary Search](04-Binary-Search/) Trees |
+| [Sorting](02-Sorting/)       | [Bit Manipulation](08-Bit-Manipulation/)                | [Binary Search Trees](14-Binary-Search-Trees/) |
 | [Arrays](03-Arrays/)        | [Stacks and Queues](09-Stacks-and-Queues/)               | [Graphs](15-Graphs/)              |
 | [Binary Search](04-Binary-Search/) | [Sliding Window and Two Pointers](10-Sliding-Window-and-Two-Pointers/) | [Dynamic Programming](16-Dynamic-Programming/) |
 | [Strings](05-Strings/)       | [Heaps](11-Heaps/)                           | [Tries](17-Tries/)               |
