@@ -2,48 +2,31 @@
 
 Krrish Alagh | C++17
 
-This collection follows [Striver’s A2Z DSA Sheet](https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/) and includes C++17 solutions from LeetCode and GeeksforGeeks.
+My C++ solutions to problems from LeetCode and GeeksforGeeks, organized by topic following [Striver’s A2Z DSA Sheet](https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/).
 
-## Progress
+## Browse by technique
 
-<!-- progress:start -->
-**26 unique problems solved** · **2 of 18 topics covered**
+| Technique | C++ solutions |
+| :--- | :--- |
+| Hashing | [Longest Consecutive Sequence](03-Arrays/longestConsecutive.cpp) · [Count Subarrays with Given XOR](03-Arrays/subarrayXor.cpp) |
+| Sorting and two pointers | [Two Sum](03-Arrays/twoSum.cpp) · [4Sum](03-Arrays/4sum.cpp) |
+| Binary search on sorted arrays | [Lower Bound](04-Binary-Search/lowerBound.cpp) · [Upper Bound](04-Binary-Search/upperBound.cpp) |
+| Binary search on the answer | [Koko Eating Bananas](04-Binary-Search/KokoEatingBananas.cpp) · [Aggressive Cows](04-Binary-Search/AggressiveCows.cpp) · [Split Array Largest Sum](04-Binary-Search/SplitArrayLargestSum.cpp) |
 
-`██░░░░░░░░░░░░░░░░` 11.1% topic coverage
+## Topic index
 
-| No. | Topic | Problems solved |
-| ---: | :--- | ---: |
-| 01 | [Basics](01-Basics/) | 0 |
-| 02 | [Sorting](02-Sorting/) | 0 |
-| 03 | [Arrays](03-Arrays/) | 7 |
-| 04 | [Binary Search](04-Binary-Search/) | 19 |
-| 05 | [Strings](05-Strings/) | 0 |
-| 06 | [Linked Lists](06-Linked-Lists/) | 0 |
-| 07 | [Recursion and Backtracking](07-Recursion-and-Backtracking/) | 0 |
-| 08 | [Bit Manipulation](08-Bit-Manipulation/) | 0 |
-| 09 | [Stacks and Queues](09-Stacks-and-Queues/) | 0 |
-| 10 | [Sliding Window and Two Pointers](10-Sliding-Window-and-Two-Pointers/) | 0 |
-| 11 | [Heaps](11-Heaps/) | 0 |
-| 12 | [Greedy Algorithms](12-Greedy-Algorithms/) | 0 |
-| 13 | [Binary Trees](13-Binary-Trees/) | 0 |
-| 14 | [Binary Search Trees](14-Binary-Search-Trees/) | 0 |
-| 15 | [Graphs](15-Graphs/) | 0 |
-| 16 | [Dynamic Programming](16-Dynamic-Programming/) | 0 |
-| 17 | [Tries](17-Tries/) | 0 |
-| 18 | [Advanced Strings](18-Advanced-Strings/) | 0 |
-<!-- progress:end -->
+| Foundations | Data structures and techniques | Trees, graphs and advanced topics |
+| :--- | :--- | :--- |
+| 01 · [Basics](01-Basics/) | 07 · [Recursion and Backtracking](07-Recursion-and-Backtracking/) | 13 · [Binary Trees](13-Binary-Trees/) |
+| 02 · [Sorting](02-Sorting/) | 08 · [Bit Manipulation](08-Bit-Manipulation/) | 14 · [Binary Search Trees](14-Binary-Search-Trees/) |
+| 03 · [Arrays](03-Arrays/) | 09 · [Stacks and Queues](09-Stacks-and-Queues/) | 15 · [Graphs](15-Graphs/) |
+| 04 · [Binary Search](04-Binary-Search/) | 10 · [Sliding Window and Two Pointers](10-Sliding-Window-and-Two-Pointers/) | 16 · [Dynamic Programming](16-Dynamic-Programming/) |
+| 05 · [Strings](05-Strings/) | 11 · [Heaps](11-Heaps/) | 17 · [Tries](17-Tries/) |
+| 06 · [Linked Lists](06-Linked-Lists/) | 12 · [Greedy Algorithms](12-Greedy-Algorithms/) | 18 · [Advanced Strings](18-Advanced-Strings/) |
 
-<!-- Use one question name per .cpp file. For alternate filenames, use the same // Solved: ID across approaches. Mark unfinished files with // WIP. -->
+## Running locally
 
-## Solution Structure
-
-Solutions are grouped by topic. Where available, each file includes a problem reference, the algorithmic approach, time and space complexity, and the C++ implementation.
-
-## Technical Environment
-
-C++17 · Clang or GCC · [common.h](common.h) for shared standard library headers
-
-## Running Locally
+Use Clang or GCC with C++17. The shared [common.h](common.h) includes standard library headers.
 
 Clone the repository and run a standalone example.
 
@@ -55,7 +38,7 @@ clang++ -std=c++17 03-Arrays/3sum.cpp -o build/3sum
 ./build/3sum
 ```
 
-For a judge submission without `main()`, check the syntax with Clang or substitute `g++`.
+Check a judge submission without a `main()` function using the following command.
 
 ```sh
 clang++ -std=c++17 -fsyntax-only 04-Binary-Search/binarySearch.cpp
