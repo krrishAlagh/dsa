@@ -7,7 +7,7 @@ This collection follows [Striver’s A2Z DSA Sheet](https://takeuforward.org/str
 ## Progress
 
 <!-- progress:start -->
-**24 unique problems solved** · **2 of 18 topics covered**
+**25 unique problems solved** · **2 of 18 topics covered**
 
 `██░░░░░░░░░░░░░░░░` 11.1% topic coverage
 
@@ -16,7 +16,7 @@ This collection follows [Striver’s A2Z DSA Sheet](https://takeuforward.org/str
 | 01 | [Basics](01-Basics/) | 0 |
 | 02 | [Sorting](02-Sorting/) | 0 |
 | 03 | [Arrays](03-Arrays/) | 7 |
-| 04 | [Binary Search](04-Binary-Search/) | 17 |
+| 04 | [Binary Search](04-Binary-Search/) | 18 |
 | 05 | [Strings](05-Strings/) | 0 |
 | 06 | [Linked Lists](06-Linked-Lists/) | 0 |
 | 07 | [Recursion and Backtracking](07-Recursion-and-Backtracking/) | 0 |
