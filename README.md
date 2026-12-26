@@ -1,31 +1,49 @@
 # Data Structures & Algorithms
 
-[Krrish Alagh](https://github.com/krrishAlagh) | C++17
+**C++17 Algorithm Repository** · [Krrish Alagh](https://github.com/krrishAlagh)
 
-I organize my LeetCode and GeeksforGeeks solutions around [Striver’s A2Z DSA Sheet](https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/). The examples below show how input constraints shape my choice of algorithm and its time and space costs.
+This project brings together my C++ implementations of problems from LeetCode and GeeksforGeeks. It follows Striver’s A2Z DSA Sheet, with a separate source file for each problem and a shared [standard library header](common.h).
 
-## Algorithm design
+I built this collection to compare algorithmic approaches and test the assumptions behind them. The [3Sum implementation](03-Arrays/3sum.cpp), for example, keeps both exhaustive enumeration and a hash-based search in the same file so they can be compared on identical inputs.
 
-| Problem | Reasoning | Time | Extra space |
-| :--- | :--- | :--- | :--- |
-| [Longest Consecutive Sequence](03-Arrays/longestConsecutive.cpp) | Start a run only when its predecessor is absent. Each distinct value belongs to one run. | O(n) expected | O(n) |
-| [Count Subarrays with XOR K](03-Arrays/subarrayXor.cpp) | For a running XOR of `p`, every earlier prefix equal to `p ^ k` gives a matching subarray. Count matches before storing the current prefix. | O(n) expected | O(n) |
-| [Koko Eating Bananas](04-Binary-Search/KokoEatingBananas.cpp) | A higher speed never increases the hours required. Binary search finds the lowest speed that meets the deadline. | O(n log(M + 1)) | O(1) |
+[Explore the code](#project-guide) · [Build and test](#build-and-test) · [Browse all topics](#topic-index)
 
-Here, `n` is the input length and `M` is the largest pile size. Expected times assume average constant-time hash operations.
+## Project guide
 
-## Choosing the search boundary
-
-Two problems use the same technique, binary search with a greedy feasibility check, but the direction of the search changes.
-
-| Problem | Feasibility test | Target |
+| Area | Design question | Implementations |
 | :--- | :--- | :--- |
-| [Split Array Largest Sum](04-Binary-Search/SplitArrayLargestSum.cpp) | Can the array fit into at most `k` contiguous groups under a sum limit? | Smallest feasible limit |
-| [Aggressive Cows](04-Binary-Search/AggressiveCows.cpp) | Can at least `k` cows be placed with a given minimum separation? | Largest feasible distance |
+| Array traversal | When can an element be skipped without losing a valid result? | [Sorted intersection](03-Arrays/intersection.cpp) · [Longest consecutive sequence](03-Arrays/longestConsecutive.cpp) |
+| Subarrays | What information from earlier positions is needed to evaluate the current range? | [Sliding window](03-Arrays/subarrwithsumk.cpp) · [Prefix XOR frequencies](03-Arrays/subarrayXor.cpp) |
+| Search boundaries | How does the comparison at the midpoint determine which duplicates to include? | [Lower bound](04-Binary-Search/lowerBound.cpp) · [Upper bound](04-Binary-Search/upperBound.cpp) |
+| Constrained optimization | Does a successful feasibility check move the search toward a smaller or larger answer? | [Split Array Largest Sum](04-Binary-Search/SplitArrayLargestSum.cpp) · [Aggressive Cows](04-Binary-Search/AggressiveCows.cpp) |
 
-For **Split Array Largest Sum**, take `[7, 2, 5, 10, 8]` and `k = 2`. A limit of 17 forces three groups because `10 + 8` exceeds the limit. At 18, the split `[7, 2, 5] | [10, 8]` works. Every larger limit also works, so 18 is the minimum.
+## Build and test
 
-For **Aggressive Cows**, a placement that works at a given distance also works at every smaller distance. After a successful placement, the search moves toward larger distances.
+Use Clang or GCC with C++17. Each source file compiles independently. Standalone programs include a `main()` function, while online judge submissions expose a `Solution` class.
+
+### Run the sliding window tests
+
+```sh
+git clone https://github.com/krrishAlagh/dsa.git
+cd dsa
+mkdir -p build
+clang++ -std=c++17 03-Arrays/subarrwithsumk.cpp -o build/window
+./build/window
+```
+
+The program checks the longest contiguous subarray with a target sum for positive inputs. Its test cases include an empty array, a single value, repeated values, and a target with no match. Each line compares the expected length with the computed result.
+
+```text
+Test 1 | Expected: 3 | Output: 3 | PASS
+```
+
+### Check a judge submission
+
+Use the compiler’s syntax check for files that rely on the judge to supply the entry point.
+
+```sh
+clang++ -std=c++17 -fsyntax-only 04-Binary-Search/binarySearch.cpp
+```
 
 ## Topic index
 
@@ -37,26 +55,6 @@ For **Aggressive Cows**, a placement that works at a given distance also works a
 | 04 · [Binary Search](04-Binary-Search/) | 10 · [Sliding Window and Two Pointers](10-Sliding-Window-and-Two-Pointers/) | 16 · [Dynamic Programming](16-Dynamic-Programming/) |
 | 05 · [Strings](05-Strings/) | 11 · [Heaps](11-Heaps/) | 17 · [Tries](17-Tries/) |
 | 06 · [Linked Lists](06-Linked-Lists/) | 12 · [Greedy Algorithms](12-Greedy-Algorithms/) | 18 · [Advanced Strings](18-Advanced-Strings/) |
-
-## Running locally
-
-Use Clang or GCC with C++17. The shared [common.h](common.h) includes standard library headers.
-
-**Run a standalone example**
-
-```sh
-git clone https://github.com/krrishAlagh/dsa.git
-cd dsa
-mkdir -p build
-clang++ -std=c++17 03-Arrays/3sum.cpp -o build/3sum
-./build/3sum
-```
-
-**Check a judge submission without `main()`**
-
-```sh
-clang++ -std=c++17 -fsyntax-only 04-Binary-Search/binarySearch.cpp
-```
 
 ## Resources
 
