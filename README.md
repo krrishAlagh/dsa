@@ -27,6 +27,8 @@ Where applicable, each implementation includes:
 
 A shared [`common.h`](common.h) header provides standard library dependencies.
 
+To check a solution without `main()` from the repository root, run `clang++ -std=c++17 -fsyntax-only 04-Binary-Search/binarySearch.cpp`.
+
 ## Resources
 
 - [Striver's A2Z DSA Sheet](https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2/)
